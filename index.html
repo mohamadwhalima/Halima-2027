@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>إلى lima ❤️</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',sans-serif;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;max-width:100%;overflow-x:hidden;background:radial-gradient(circle at top,#521b2e 0%,#240912 100%);color:#fff;min-height:100vh}
+.snow-container{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.snowflake{position:absolute;top:-15px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 70%);pointer-events:none;user-select:none;animation:snowFall linear infinite}
+@keyframes snowFall{0%{transform:translateY(-10px) translateX(0)}50%{transform:translateY(50vh) translateX(25px)}100%{transform:translateY(105vh) translateX(-15px)}}
+#lockScreen{position:fixed;inset:0;width:100vw;height:100vh;z-index:1000;background:radial-gradient(circle at center,#521b2e 0%,#1f070f 100%);display:flex;align-items:center;justify-content:center;padding:20px;transition:.6s}
+.lock-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:22px;padding:35px 25px;width:100%;max-width:340px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.lock-input{width:180px;padding:12px;margin:20px auto;display:block;border-radius:12px;border:none;background:#f8ecee;color:#3a1522;font-size:22px;text-align:center;letter-spacing:8px;font-weight:700}
+.unlock-btn{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;padding:10px 28px;border-radius:25px;font-size:15px;cursor:pointer}
+.shake{animation:shakeAnim .4s ease}
+@keyframes shakeAnim{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes popIn{0%{transform:scale(.85);opacity:0}100%{transform:scale(1);opacity:1}}
+.container{width:100%;max-width:480px;margin:0 auto;padding:40px 18px 90px;position:relative;z-index:2;text-align:center}
+.subtitle{font-size:13px;color:#e2b8c4;margin-bottom:5px}
+.main-title{font-size:32px;margin-bottom:10px}
+.quote{font-size:14px;color:#e8c7d1;margin-bottom:30px}
+.envelope-wrapper{width:250px;height:155px;margin:0 auto 12px;background:#9e4761;border-radius:10px;position:relative;cursor:pointer;box-shadow:0 15px 35px rgba(0,0,0,.45);overflow:visible;user-select:none;-webkit-user-select:none;touch-action:none;transition:transform .1s}
+.light-beam{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);width:320px;height:320px;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle,rgba(255,215,0,.95) 0%,rgba(255,77,109,.6) 45%,rgba(255,215,0,0) 75%);opacity:0;transition:transform .1s linear,opacity .1s linear}
+@keyframes pressShake{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(-3px,2px) rotate(-1.5deg)}50%{transform:translate(3px,-2px) rotate(1.5deg)}75%{transform:translate(-2px,-2px) rotate(-1deg)}}
+.pressing{animation:pressShake .15s infinite}
+.envelope-flap{position:absolute;top:0;left:0;border-left:125px solid transparent;border-right:125px solid transparent;border-top:90px solid #b55873}
+.envelope-seal{position:absolute;top:50px;left:50%;transform:translateX(-50%);width:42px;height:42px;background:#6b1d35;border-radius:50%;border:2px solid #f3dce2;display:flex;align-items:center;justify-content:center;font-size:17px}
+.card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:24px 16px;margin-top:24px}
+.card h2{font-size:20px;margin-bottom:8px}
+.timer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.time-box{background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:12px 4px}
+.time-box span{display:block;font-size:20px;font-weight:700}
+.time-box small{font-size:12px;color:#d4b2bc}
+.love-cards-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+.lotto-btn{background:linear-gradient(145deg,#4f192b,#2e0c17);border:1px solid rgba(255,158,181,.3);border-radius:16px;padding:20px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.lotto-btn span{font-size:28px;margin-bottom:6px}
+.lotto-btn h4{font-size:16px;color:#ff9eb5}
+.lotto-btn small{font-size:11px;color:#d4b2bc;margin-top:4px}
+#scratchOverlay{display:none;position:fixed;inset:0;width:100vw;height:100vh;background:rgba(15,3,7,.95);z-index:1100;flex-direction:column;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(6px)}
+.coin-badge{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#ffd700,#d4af37);color:#3a1522;padding:6px 16px;border-radius:30px;font-weight:700;font-size:14px;margin-bottom:15px}
+.scratch-box{position:relative;width:100%;max-width:340px;height:260px;background:#3a1522;border:2px solid #ffd700;border-radius:20px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:22px;text-align:center}
+#secretText{font-size:16px;line-height:1.8;color:#fff;font-weight:700;user-select:none}
+#scratchCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#coinCursor{position:fixed;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff3a1,#ffd700,#b8860b);border:2px solid #fff;pointer-events:none;z-index:1200;display:none;align-items:center;justify-content:center;font-size:20px;transform:translate(-50%,-50%)}
+.memory-frame{background:rgba(0,0,0,.25);border-radius:15px;padding:12px;border:1px solid rgba(255,255,255,.08);margin-top:14px}
+.memory-frame img{width:100%;border-radius:12px;display:block}
+.memory-caption{color:#f3dce2;margin-top:12px;font-size:14px;line-height:1.7}
+.timeline-item{text-align:right;border-right:2px solid #ff758f;padding-right:14px;margin-top:16px}
+.timeline-date{font-weight:700;font-size:15px;color:#ff9eb5}
+.timeline-desc{font-size:14px;color:#e8c7d1;margin-top:3px}
+textarea{width:100%;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.28);color:#fff;padding:12px;resize:none;margin:14px 0;font-size:14px}
+.send-btn{background:#ff4d6d;color:#fff;border:none;padding:12px 28px;border-radius:25px;font-size:15px;cursor:pointer;font-weight:700}
+#letterModal{display:none;position:fixed;inset:0;width:100vw;height:100vh;background:rgba(15,3,7,.92);z-index:999;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(5px)}
+@keyframes paperUnfold{0%{transform:scaleY(.1) translateY(80px);opacity:0}60%{transform:scaleY(1.03) translateY(-5px);opacity:1}100%{transform:scaleY(1) translateY(0);opacity:1}}
+.modal-box{background:linear-gradient(160deg,#471828 0%,#2b0c16 100%);border:1px solid rgba(255,182,193,.35);border-radius:20px;max-width:430px;width:100%;max-height:85vh;overflow-y:auto;padding:28px 20px;position:relative;box-shadow:0 0 45px rgba(255,77,109,.35);animation:paperUnfold .7s cubic-bezier(.22,1,.36,1) forwards}
+.floating-heart{position:fixed;bottom:-20px;font-size:24px;z-index:1200;pointer-events:none;animation:floatUp 3s ease-out forwards}
+@keyframes floatUp{0%{transform:translateY(0) scale(.5);opacity:1}100%{transform:translateY(-95vh) scale(1.4) rotate(25deg);opacity:0}}
+#mazeCanvas{background:#1f070f;border:2px solid rgba(255,158,181,.35);border-radius:14px;margin:12px auto 0;display:block;touch-action:none}
+.maze-controls{display:grid;grid-template-columns:repeat(3,52px);gap:6px;justify-content:center;margin-top:12px;direction:ltr}
+.dpad-btn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;height:44px;border-radius:10px;font-size:18px;cursor:pointer}
+.dpad-btn:active{background:#ff4d6d}
+.music-pill{position:fixed;bottom:18px;right:18px;background:#4a1a2c;border:1px solid rgba(255,255,255,.22);padding:9px 15px;border-radius:50px;display:flex;align-items:center;gap:8px;cursor:pointer;z-index:900}
+.spin{animation:spinDisc 4s linear infinite}
+@keyframes spinDisc{100%{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="snow-container" id="snow"></div>
+<div id="lockScreen">
+  <div class="lock-card" id="lockCard">
+    <div style="font-size:32px;margin-bottom:10px">🔒❤️</div>
+    <h2 style="font-size:24px;margin-bottom:8px">الى lima ❤️</h2>
+    <p style="font-size:13px;color:#d4b2bc;line-height:1.7">في رسالة صغيرة ناطرتك…<br>اكتبي الرقم السري لتفتحيها</p>
+    <input type="password" id="passInput" class="lock-input" maxlength="4" inputmode="numeric" placeholder="••••">
+    <button class="unlock-btn" onclick="checkPass()">فتحي حبيبتي ❤️</button>
+  </div>
+</div>
+
+<div class="container">
+  <p class="subtitle">رسالة صغيرة من القلب</p>
+  <h1 class="main-title">الى توام روحي ❤️</h1>
+  <p class="quote">في حكايات بتبلش بتاريخ… وبتصير اجمل من كل التواريخ.</p>
+
+  <div class="envelope-wrapper" id="envBox">
+    <div class="light-beam" id="envBeam"></div>
+    <div class="envelope-flap"></div>
+    <div class="envelope-seal">♥</div>
+  </div>
+  <p id="envHint" style="font-size:13px;color:#ffd700;font-weight:700">كبسي عالظرف ❤️‍🔥✨</p>
+
+  <div class="card">
+    <h2>من وقت ما بلشت حكايتنا</h2>
+    <p style="font-size:13px;color:#d4b2bc">17 ديسمبر 2024</p>
+    <div class="timer-grid">
+      <div class="time-box"><span id="days">0</span><small>يوم</small></div>
+      <div class="time-box"><span id="hours">0</span><small>ساعة</small></div>
+      <div class="time-box"><span id="minutes">0</span><small>دقيقة</small></div>
+      <div class="time-box"><span id="seconds">0</span><small>ثانية</small></div>
+    </div>
+  </div>
+
+  <div class="card" style="position:relative;overflow:hidden">
+    <h2>اشياء بحبها فيكي ❤️</h2>
+    <p style="font-size:12px;color:#d4b2bc">ضغطي عكل بطاقة وحكيها بالعملة لتكشفيها 🪙</p>
+    <div id="chainLockOverlay" style="position:absolute;inset:0;background:rgba(28,7,14,.95);backdrop-filter:blur(6px);z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;text-align:center;border-radius:18px;transition:all .6s ease">
+      <div style="font-size:36px;letter-spacing:-4px;margin-bottom:6px">⛓️🔒⛓️</div>
+      <h3 style="color:#ffd700;font-size:18px;margin-bottom:6px"> مقفول بجنزير!</h3>
+      <p style="font-size:13.5px;color:#f3dce2;line-height:1.6;margin-bottom:6px">حزري لينفك الجنزير وتقدري تفكيه:<br><b style="color:#ff9eb5">"اول نظرة حب بيننا باي حصة كانت؟ 👀❤️"</b></p>
+      <small style="color:#ffd700;font-size:11.5px;margin-bottom:12px">💡 تلميح: لجواب قدامك موجود   😉</small>
+      <input type="text" id="riddleInput" placeholder="اكتبي اسم الحصة هون..." style="width:190px;padding:10px;border-radius:12px;border:1px solid #ffd700;background:rgba(255,255,255,.1);color:#fff;text-align:center;font-size:14px;margin-bottom:10px">
+      <button onclick="checkRiddle()" style="background:linear-gradient(135deg,#ffd700,#d4af37);color:#3a1522;border:none;padding:8px 24px;border-radius:20px;font-weight:700;font-size:14px;cursor:pointer">فكي الجنزير 🔓</button>
+      <small id="riddleMsg" style="color:#ff758f;margin-top:8px;font-size:12px;display:none"></small>
+    </div>
+    <div class="love-cards-grid">
+      <div class="lotto-btn" onclick="openScratch(0)"><span>😊✨</span><h4>ضحكتك</h4><small>اضغطي للحك 🪙</small></div>
+      <div class="lotto-btn" onclick="openScratch(1)"><span>🤍🫂</span><h4>حنيتك</h4><small>اضغطي للحك 🪙</small></div>
+      <div class="lotto-btn" onclick="openScratch(2)"><span>🏡❤️</span><h4>وجودك</h4><small>اضغطي للحك 🪙</small></div>
+      <div class="lotto-btn" onclick="openScratch(3)"><span>👀💫</span><h4>عيونك</h4><small>اضغطي للحك 🪙</small></div>
+      <div class="lotto-btn" style="grid-column:span 2" onclick="openScratch(4)"><span>🎙️🎶</span><h4>صوتك</h4><small>اضغطي للحك 🪙</small></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>هون بلشت قصتنا ❤️</h2>
+    <div class="memory-frame">
+      <img src="classroom_image.png" alt="اول نظرة">
+      <p class="memory-caption">هون بلشت قصتنا… اول نظرة، واول حكاية خباها القلب. ✨❤️</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>تواريخ الها معنى</h2>
+    <div class="timeline-item"><div class="timeline-date">2021</div><div class="timeline-desc">من وقتها وانتي بقلبي والك مكان مختلف عندي ❤️</div></div>
+    <div class="timeline-item"><div class="timeline-date">17/12/2024</div><div class="timeline-desc">بداية حكايتنا  ❤️</div></div>
+    <div class="timeline-item"><div class="timeline-date">01/01/2027</div><div class="timeline-desc">سنة جديدة بتمنى تقرب المسافة وتجمعنا ✨</div></div>
+  </div>
+<div class="card" style="border:1px solid rgba(255,215,0,0.35);">
+  <h2>صندوق الكنز  🧰✨</h2>
+  <p id="chestHint" style="font-size:12.5px; color:#d4b2bc; margin-bottom:16px;">كبسي على صندوق الكنز ليفتح وتشوفي شو مخبالك جواتو:</p>
+  <div id="treasureChestBtn" onclick="openTreasureChest()" style="width:130px; height:110px; margin:0 auto; background:linear-gradient(145deg, #5e1d32, #2b0c16); border:2px solid #ffd700; border-radius:20px; display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 10px 25px rgba(255,215,0,0.25); transition:transform 0.3s ease;">
+    <span id="chestIcon" style="font-size:48px; transition:transform 0.4s ease;">🧰</span>
+    <small style="color:#ffd700; font-size:11px; font-weight:700; margin-top:4px;">ضغطي لتفتحيه ✨</small>
+  </div>
+  <div id="chestScrolls" style="display:none; flex-direction:column; gap:10px; margin-top:16px; animation:popIn 0.5s ease;">
+    <button onclick="openFullMood(0)" style="background:rgba(255,77,109,0.22); border:1px solid #ff9eb5; color:#fff; padding:13px; border-radius:14px; font-size:14.5px; font-weight:700; cursor:pointer;">📜 لما تشتاقيلي</button>
+    <button onclick="openFullMood(1)" style="background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.3); color:#fff; padding:13px; border-radius:14px; font-size:14.5px; font-weight:700; cursor:pointer;">📜 لما تكوني زعلانة او متضايقة</button>
+    <button onclick="openFullMood(2)" style="background:rgba(255,215,0,0.16); border:1px solid #ffd700; color:#ffd700; padding:13px; border-radius:14px; font-size:14.5px; font-weight:700; cursor:pointer;">📜 لما تحتاجي تتذكري غلاكي عندي</button>
+  </div>
+</div>
+
+
+  <div class="card">
+    <h2>رسميلنا قلب باصبعك ✍️❤️</h2>
+    <p id="drawHint" style="font-size:12.5px;color:#d4b2bc;margin-bottom:12px">رسميلنا قلب :</p>
+    <canvas id="heartDrawCanvas" width="270" height="220" style="background:#1c060d;border:2px dashed rgba(255,158,181,.45);border-radius:16px;display:block;margin:0 auto;touch-action:none;cursor:crosshair;transition:all .5s ease"></canvas>
+    <div id="drawMsg" style="display:none;margin-top:14px;font-size:14.5px;color:#ffd700;font-weight:700;line-height:1.7;animation:popIn .5s ease">قلبي وقلبك واحد مهما بعدتنا المسافات… وبكل دقة قلب انتي معي ❤️✨</div>
+    <button onclick="clearHeartCanvas()" style="margin-top:12px;background:transparent;border:1px solid rgba(255,255,255,.25);color:#e2b8c4;padding:6px 18px;border-radius:20px;font-size:12px;cursor:pointer">امسحي وجربي مرة تانية 🔄</button>
+  </div>
+
+  <div class="card">
+    <h2>متاهة المسافة 🧭❤️</h2>
+    <p id="mazeHint" style="font-size:13px;color:#d4b2bc">حركي قلبك (🤍) بالاسهم لتوصلي لقلبي (❤️)</p>
+    <canvas id="mazeCanvas" width="270" height="270"></canvas>
+    <div class="maze-controls">
+      <div></div><button class="dpad-btn" onclick="movePlayer(0,-1)">⬆️</button><div></div>
+      <button class="dpad-btn" onclick="movePlayer(-1,0)">⬅️</button>
+      <button class="dpad-btn" onclick="movePlayer(0,1)">⬇️</button>
+      <button class="dpad-btn" onclick="movePlayer(1,0)">➡️</button>
+    </div>
+    <div id="mazePrize" style="display:none;margin-top:15px;background:rgba(255,77,109,.18);border:1px dashed #ff9eb5;padding:14px;border-radius:14px;font-size:14px;line-height:1.7">
+       🎉 مهما طالت المسافة وتعقدت الطرق بالنهاية رح نلتقي ❤️<br>
+      <b> ✨</b>
+    </div>
+  </div>
+<div class="card" style="border:1px solid rgba(255,215,0,0.35);">
+  <h2>رتبي القطع لتشوفي القمر 🧩🌙</h2>
+  <p id="puzzleHint" style="font-size:12.5px; color:#d4b2bc; margin-bottom:14px;">اضغطي على قطعتين لتبدلي مكانهم وتكملي الصورة:</p>
+  <  <div id="puzzleGrid" style="direction:ltr; width:270px; height:270px; margin:0 auto; display:grid; grid-template-columns:repeat(3,1fr); gap:3px; background:#1c060d; padding:4px; border-radius:14px; border:2px solid rgba(255,158,181,0.4);"></div>
+  
+</div>
+
+<div id="moonCinemaModal" style="display:none; position:fixed; inset:0; width:100vw; height:100vh; background:rgba(8,2,5,0.96); z-index:2100; flex-direction:column; align-items:center; justify-content:center; padding:24px; text-align:center; backdrop-filter:blur(8px); transition:opacity 0.8s ease;">
+  <img src="her_moon.jpg" alt="اكتمل القمر" style="width:280px; height:280px; object-fit:cover; border-radius:22px; border:3px solid #ffd700; box-shadow:0 0 45px rgba(255,215,0,0.65); animation:popIn 0.7s ease;">
+  <h2 style="font-size:28px; color:#ffd700; margin-top:22px; text-shadow:0 0 20px rgba(255,215,0,0.8); animation:popIn 0.9s ease;">
+    اكتمل القمر 🌙❤️
+  </h2>
+</div>
+
+  <div class="card" style="border:1px solid rgba(255,215,0,.35)">
+    <h2>رسالة بصوتي الك 🎙️❤️</h2>
+    <p style="font-size:12.5px;color:#d4b2bc;margin-bottom:14px">اسمعي هالكلمتين من قلبي قبل ما تبلش 2027:</p>
+    <button id="voiceBtn" onclick="toggleVoiceMsg()" style="background:linear-gradient(135deg,#ff4d6d,#b51738);color:#fff;border:none;padding:12px 26px;border-radius:30px;font-size:14.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;box-shadow:0 5px 18px rgba(255,77,109,.4)">
+      <span>▶️</span> <span id="voiceBtnText">سمعي صوتي ❤️</span>
+    </button>
+    <audio id="myVoiceAudio" src="my_voice.mp3" onended="onVoiceEnded()"></audio>
+  </div>
+
+  <div style="margin-top:28px;margin-bottom:10px">
+    <button onclick="openTimeFinale()" style="width:100%;background:linear-gradient(135deg,#6b1d35,#3a1522);border:1.5px solid #ffd700;color:#ffd700;padding:15px 20px;border-radius:18px;font-size:15.5px;font-weight:700;cursor:pointer;box-shadow:0 8px 25px rgba(255,215,0,.25)">
+      لسا في شي اخير بقلبي الك حليمه... ✨❤️
+    </button>
+  </div>
+
+  <div class="card">
+    <h2>امنيتك لسنة 2027 ✨</h2>
+    <p style="font-size:13px;color:#d4b2bc">اكتبي شي بتتمنيه يصير معنا بالسنة الجديدة، وخلي امنيتك ذكرى بهالمكان:</p>
+    <textarea id="wishInput" rows="3" placeholder="اكتبي امنيتك هون يا توام روحي..."></textarea>
+    <button class="send-btn" onclick="sendWish()">ابعتيها لقلبي 💌</button>
+  </div>
+
+  <p style="margin-top:35px;font-size:12px;color:#b88c99">صنع بحب… الى حليمه ❤️</p>
+</div>
+<div id="scratchOverlay">
+  <button onclick="closeScratch()" style="position:absolute;top:20px;left:20px;background:rgba(255,255,255,.1);border:none;color:#fff;width:40px;height:40px;border-radius:50%;font-size:20px">✕</button>
+  <h3 id="scratchTitle" style="font-size:24px;color:#ff9eb5;margin-bottom:8px">ضحكتك</h3>
+  <div class="coin-badge">🪙  حكي البطاقة</div>
+  <div class="scratch-box"><div id="secretText"></div><canvas id="scratchCanvas"></canvas></div>
+  <button onclick="closeScratch()" style="margin-top:22px;background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;padding:8px 24px;border-radius:20px;font-size:14px">رجوع للصفحة</button>
+</div>
+<div id="coinCursor">🪙</div>
+
+<div id="letterModal">
+  <div class="modal-box">
+    <button onclick="closeLetter()" style="position:absolute;top:14px;left:16px;background:none;border:none;color:#ff9eb5;font-size:22px">✕</button>
+    <h3 style="color:#ff8fa3;margin-bottom:15px;font-size:22px;text-align:center">الى توام روحي ❤️</h3>
+    <p id="letterBody" style="line-height:1.95;font-size:15px;color:#f3dce2;text-align:right">
+      اول شي كل عام وانتي بخير وكل سنه وانتي منوره حياتي بضحكتك وحنيتك ووجودك لبطمني<br><br>
+      يمكن حكايتنا بلشت بتاريخ 17 ديسمبر 2024، بس الحقيقه انك كنتي بقلبي من سنة 2021، من وقتها وانتي الك مكان جوات روحي. ماكنتي تغيبي عن بالي ابدا وكل ما امرق من حد بيتكن اطلع وقلبي يرجف كنتي عطول مرافقتيني باحلامي وكل لحظه كنتي ببالي<br><br>
+      بعرف ان المسافه بيناتنا مو سهله، وانه في ايام بيكون فيها الشوق اكبر من الكلام، بس بدي تعرفي ان البعد مابيغير مكانتك بقلبي، وانه رغم المسافات في شخص هون بيتذكرك وبيشتاقلك وبيتمنى تكوني قريبه منه<br><br>
+      نشالله تكون هالسنه خير النا بحياتنا وعلاقتنا ونجتمع فيها ونحقق يلي حلمنا فيه سوا، مابقدر اوصفلك مكانتك جواتي لانها كبيره كتير غلاكي عندي بيسوا هالكون كلو، الله لا يحرمني منك ويجمعني فيكي<br><br>
+      بدعي ربي عطول اضلي منوره حياتي وشوفك مبسوطة ومرتاحة معي، امنيتي لوحيده انو نضل سوا بهل عمر هي مره وحده رح نعيش ونشالله تكوني النور يلي بنور حياتي وبيتي<br><br>
+      بحبك كتير وشوقي الك كل مالو عم يزيد، الله يجمعنا عن قريب ❤️
+    </p>
+  </div>
+</div>
+
+<div id="nyCelebration" style="display:none;position:fixed;inset:0;width:100vw;height:100vh;background:rgba(15,3,7,.82);z-index:1600;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;backdrop-filter:blur(4px);transition:opacity .8s ease">
+  <canvas id="fwCanvas" style="position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:1601"></canvas>
+  <div style="position:relative;z-index:1602;animation:popIn .6s ease">
+    <div style="font-size:48px;margin-bottom:15px">🎆❤️✨</div>
+    <h1 style="font-size:32px;color:#ffd700;text-shadow:0 0 25px rgba(255,215,0,.8);line-height:1.5">كل عام وانتي<br>حبيبتي وسندي ❤️</h1>
+    <p style="color:#ff9eb5;font-size:16px;margin-top:12px">2027</p>
+  </div>
+</div>
+<div id="flashBoom" style="display:none;position:fixed;inset:0;width:100vw;height:100vh;background:radial-gradient(circle,#fff 10%,#ffd700 50%,#ff4d6d 100%);z-index:1700;pointer-events:none;opacity:0;transition:opacity 1.2s ease-out"></div>
+
+<div id="timeFinaleModal" style="display:none;position:fixed;inset:0;width:100vw;height:100vh;background:radial-gradient(circle at center,#240811 0%,#0a0205 100%);z-index:1900;flex-direction:column;align-items:center;justify-content:center;padding:26px;text-align:center;transition:opacity .6s ease">
+  <div id="finaleStep1">
+    <div style="font-size:40px;margin-bottom:16px">⏳❤️</div>
+    <p style="font-size:19px;color:#f3dce2;line-height:1.8;margin-bottom:24px">في سؤال بدي جاوبك عليه قبل ما نبدا 2027...</p>
+    <button onclick="startTypewriterFinale()" style="background:linear-gradient(135deg,#ffd700,#d4af37);color:#3a1522;border:none;padding:12px 32px;border-radius:25px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 5px 20px rgba(255,215,0,.4)">شو هوي؟ 👀</button>
+        
+  </div>
+  <div id="finaleStep2" style="display:none;max-width:380px">
+    <p id="typewriterText" style="font-size:18px;color:#ffd700;font-weight:700;line-height:1.9;min-height:130px"></p>            
+    <div id="finaleFinalNote" style="display:none;margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,158,181,.25);animation:popIn .8s ease">
+      <p style="font-size:15px;color:#ff9eb5;line-height:1.8;margin-bottom:22px">لانو وجودك بحياتي مو صدفة بدي انساها انتي حكاية بتمنى عيشها عطول ❤️✨</p>
+      <button onclick="closeTimeFinale()" style="background:#ff4d6d;color:#fff;border:none;padding:11px 28px;border-radius:25px;font-size:14.5px;font-weight:700;cursor:pointer">اكتبي امنيتك لـ 2027 هلق 💌</button>
+    </div>
+  </div>
+</div>
+
+<div class="music-pill" onclick="toggleMusic()"><span id="musicDisc" style="font-size:19px;display:inline-block">💿</span><span id="musicText" style="color:#fff;font-size:13px">بحبك 🎵</span></div>
+<audio id="ourSong" src="song.mp3" loop></audio>
+<div id="fullMoodModal" style="display:none; position:fixed; inset:0; width:100vw; height:100vh; background:rgba(15,3,7,0.95); z-index:1850; flex-direction:column; align-items:center; justify-content:center; padding:24px; backdrop-filter:blur(8px); animation:popIn 0.35s ease;">
+  <div style="background:linear-gradient(160deg, #4f192b 0%, #240811 100%); border:2px solid #ffd700; border-radius:24px; max-width:400px; width:100%; padding:32px 22px; text-align:center; position:relative; box-shadow:0 0 40px rgba(255,215,0,0.3);">
+    <div id="fullMoodIcon" style="font-size:42px; margin-bottom:12px;">❤️</div>
+    <h3 id="fullMoodTitle" style="color:#ffd700; font-size:20px; margin-bottom:16px;">لما تشتاقيلي</h3>
+    <p id="fullMoodText" style="font-size:17px; line-height:1.95; color:#fff; font-weight:700; margin-bottom:26px;"></p>
+    <button onclick="closeFullMood()" style="background:linear-gradient(135deg,#ffd700,#d4af37); color:#3a1522; border:none; padding:10px 30px; border-radius:25px; font-size:15px; font-weight:700; cursor:pointer;">رجوع للصندوق 🧰</button>
+  </div>
+</div>
+<div id="heartSceneModal" style="display:none; position:fixed; inset:0; width:100vw; height:100vh; background:radial-gradient(circle at bottom, #3b1236 0%, #160624 55%, #070212 100%); z-index:1950; flex-direction:column; align-items:center; justify-content:center; overflow:hidden;">
+  <button onclick="closeHeartScene()" style="position:absolute; top:20px; left:20px; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.25); color:#fff; padding:8px 18px; border-radius:20px; font-size:13px; z-index:1960; cursor:pointer;">رجوع للصفحة ✕</button>
+  <canvas id="sceneCanvas" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none;"></canvas>
+  <div id="sceneTextTop" style="position:absolute; top:16%; text-align:center; opacity:0; transform:scale(0.9); transition:all 1s ease; z-index:1955; pointer-events:none;">
+    <h2 style="font-size:21px; color:#fff; text-shadow:0 0 15px #ff4d6d, 0 0 30px #ff9eb5;">قلبي وقلبك واحد ❤️</h2>
+  </div>
+  <div id="sceneTextMid" style="position:absolute; top:48%; text-align:center; padding:0 20px; opacity:0; transform:translateY(15px); transition:all 1.2s ease; z-index:1955; pointer-events:none;">
+    <p style="font-size:14.5px; color:#e8d5f5; margin-bottom:5px;">مهما بعدتنا المسافات…</p>
+    <h3 style="font-size:20px; color:#ff9eb5; text-shadow:0 0 15px #ff4d6d; line-height:1.5;">وبكل دقة قلب<br>انتي معي ❤️</h3>
+  </div>
+</div>
+<script>
+const s=document.getElementById('snow');
+for(let i=0;i<45;i++){let f=document.createElement('div');f.className='snowflake';if(i%3===0){f.innerHTML='❄️';f.style.background='none';f.style.fontSize=(Math.random()*10+10)+'px';}else{let sz=Math.random()*6+3;f.style.width=sz+'px';f.style.height=sz+'px';if(sz<5)f.style.filter='blur(1px)';}f.style.left=Math.random()*100+'vw';f.style.opacity=Math.random()*0.6+0.3;f.style.animationDuration=(Math.random()*7+6)+'s';f.style.animationDelay=(Math.random()*5)+'s';s.appendChild(f);}
+
+function checkPass(){const v=document.getElementById('passInput').value,c=document.getElementById('lockCard');if(v==='1217'){const l=document.getElementById('lockScreen');l.style.opacity='0';l.style.visibility='hidden';const a=document.getElementById('ourSong');if(a.paused)toggleMusic();const celeb=document.getElementById('nyCelebration');celeb.style.display='flex';launchFireworks();setTimeout(()=>{celeb.style.opacity='0';setTimeout(()=>{celeb.style.display='none';},800);},4500);}else{c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');}}
+
+function launchFireworks(){const c=document.getElementById('fwCanvas'),ctx=c.getContext('2d');c.width=window.innerWidth;c.height=window.innerHeight;let particles=[];const colors=['#ffd700','#ff4d6d','#ff9eb5','#ffffff','#00f5d4','#ffbe0b'];for(let b=0;b<12;b++){setTimeout(()=>{const x=Math.random()*c.width*0.8+c.width*0.1,y=Math.random()*c.height*0.7+c.height*0.1;for(let i=0;i<65;i++){const angle=(Math.PI*2/65)*i,speed=Math.random()*5+2;particles.push({x,y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,alpha:1,color:colors[Math.floor(Math.random()*colors.length)]});}},b*320);}function animate(){ctx.fillStyle='rgba(15,3,7,0.2)';ctx.fillRect(0,0,c.width,c.height);for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.x+=p.vx;p.y+=p.vy;p.vy+=0.05;p.alpha-=0.012;if(p.alpha<=0)particles.splice(i,1);else{ctx.globalAlpha=p.alpha;ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,3.5,0,Math.PI*2);ctx.fill();}}ctx.globalAlpha=1;if(document.getElementById('nyCelebration').style.display!=='none')requestAnimationFrame(animate);}animate();}
+
+const sd=new Date('2024-12-17T00:00:00');
+setInterval(()=>{const d=new Date()-sd;document.getElementById('days').innerText=Math.floor(d/864e5);document.getElementById('hours').innerText=Math.floor(d/36e5%24);document.getElementById('minutes').innerText=Math.floor(d/6e4%60);document.getElementById('seconds').innerText=Math.floor(d/1e3%60);},1000);
+
+const cardsData=[{t:"ضحكتك 😊✨",m:"ضحكتك لحالها بتنسيني كل تعب الدنيا، لما بشوفك عم تضحكي بحس الدنيا مو واسعتني من الفرح وبضحك معك من قلبي بسبب ضحكتك 🥰❤️"},{t:"حنيتك 🤍🫂",m:"حنيتك معي بتحسسني بالامان والدفا، وانو في حدا بهالدنيا بيخاف علي من قلبو 🤍✨"},{t:"وجودك 🏡❤️",m:"وجودك هوي احلى شي صار بحياتي، حتى لو المسافة بعيده بس وجودك معي مكفيني ومغنيني عن الكل الله لا يحرمني من وجودك 🤲❤️"},{t:"عيونك 👀💫",m:"عيونك اللي سرقوا قلبي من اول نظرة بالصف، لهلق كل ما بتذكر نظرتك وشوف عيونك قلبي بيرجف متل اول مرة 😍✨"},{t:"صوتك 🎙️🎶",m:"صوتك بحسسني اني اسعد انسان بكل الكون، لما اسمع صوتك بتغير الف درجه بشتهي بوس حنجرتك لعم يطلع منها الصوت ❤️🔥"}];
+
+function checkRiddle(){const ans=document.getElementById('riddleInput').value.trim(),ov=document.getElementById('chainLockOverlay'),msg=document.getElementById('riddleMsg');if(ans.includes('رياضيات')){if(navigator.vibrate)navigator.vibrate([80,40,120]);ov.style.transform='scale(1.1)';ov.style.opacity='0';setTimeout(()=>{ov.style.display='none';},600);}else{msg.style.display='block';msg.innerText='غلط يا حلو انزلي شوفي الصورة يلي تحت وركزي  😉❤️';ov.classList.remove('shake');void ov.offsetWidth;ov.classList.add('shake');}}
+
+const overlay=document.getElementById('scratchOverlay'),canvas=document.getElementById('scratchCanvas'),ctx=canvas.getContext('2d'),coin=document.getElementById('coinCursor');let isDrawing=false;
+function openScratch(i){document.getElementById('scratchTitle').innerText=cardsData[i].t;document.getElementById('secretText').innerText=cardsData[i].m;overlay.style.display='flex';const box=canvas.parentElement;canvas.width=box.offsetWidth;canvas.height=box.offsetHeight;ctx.globalCompositeOperation='source-over';const grad=ctx.createLinearGradient(0,0,canvas.width,canvas.height);grad.addColorStop(0,'#d4af37');grad.addColorStop(0.5,'#f7ef8a');grad.addColorStop(1,'#b8860b');ctx.fillStyle=grad;ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#4a2c00';ctx.font='bold 18px Cairo';ctx.textAlign='center';ctx.fillText('🪙 حكي البطاقة بالعملة 🪙',canvas.width/2,canvas.height/2);}
+function closeScratch(){overlay.style.display='none';coin.style.display='none';}
+function scratch(e){if(!isDrawing)return;const rect=canvas.getBoundingClientRect(),touch=e.touches?e.touches[0]:e,x=touch.clientX-rect.left,y=touch.clientY-rect.top;coin.style.display='flex';coin.style.left=touch.clientX+'px';coin.style.top=touch.clientY+'px';ctx.globalCompositeOperation='destination-out';ctx.beginPath();ctx.arc(x,y,26,0,Math.PI*2);ctx.fill();}
+canvas.addEventListener('mousedown',()=>isDrawing=true);canvas.addEventListener('mouseup',()=>{isDrawing=false;coin.style.display='none';});canvas.addEventListener('mousemove',scratch);
+canvas.addEventListener('touchstart',(e)=>{isDrawing=true;scratch(e);});canvas.addEventListener('touchend',()=>{isDrawing=false;coin.style.display='none';});canvas.addEventListener('touchmove',(e)=>{if(e.cancelable)e.preventDefault();scratch(e);});
+
+const envBox=document.getElementById('envBox'),envBeam=document.getElementById('envBeam'),envHint=document.getElementById('envHint');let pressTimer=null,charge=0;
+function startPress(e){if(e.cancelable)e.preventDefault();envBox.classList.add('pressing');envHint.innerText='احيفتح بقي شوي ✨🔥';pressTimer=setInterval(()=>{charge+=4;let sc=(charge/100)*1.8;envBeam.style.transform=`translate(-50%,-50%) scale(${sc})`;envBeam.style.opacity=Math.min(1,charge/60);if(navigator.vibrate)navigator.vibrate(25);if(charge>=100){clearInterval(pressTimer);envBox.classList.remove('pressing');if(navigator.vibrate)navigator.vibrate([120,40,200]);envHint.innerText='نشالله يكون عجبك كلامي ❤️✨';const boom=document.getElementById('flashBoom');boom.style.display='block';requestAnimationFrame(()=>{boom.style.opacity='1';});setTimeout(()=>{boom.style.opacity='0';setTimeout(()=>{boom.style.display='none';},1200);},450);const rect=envBox.getBoundingClientRect(),cx=rect.left+rect.width/2,cy=rect.top+rect.height/2,sparks=['❤️','✨','💖','🌟','💫','🤍'];for(let i=0;i<45;i++){const sp=document.createElement('div');sp.innerText=sparks[Math.floor(Math.random()*sparks.length)];sp.style.position='fixed';sp.style.left=cx+'px';sp.style.top=cy+'px';sp.style.fontSize=(Math.random()*16+14)+'px';sp.style.pointerEvents='none';sp.style.zIndex='1800';sp.style.transition='all 1.4s cubic-bezier(0.16,1,0.3,1)';document.body.appendChild(sp);const ang=Math.random()*Math.PI*2,dist=Math.random()*320+80;requestAnimationFrame(()=>{sp.style.transform=`translate(${Math.cos(ang)*dist}px,${Math.sin(ang)*dist}px) scale(${Math.random()*1.2+0.5}) rotate(${Math.random()*360}deg)`;sp.style.opacity='0';});setTimeout(()=>sp.remove(),1500);}openLetter();setTimeout(()=>{charge=0;envBeam.style.opacity=0;envBeam.style.transform='translate(-50%,-50%) scale(0)';},1000);}},60);}
+function stopPress(){if(charge<100){clearInterval(pressTimer);envBox.classList.remove('pressing');if(charge>10)envHint.innerText='اكبسي اقوى جاكي شان ❤️';charge=0;envBeam.style.opacity=0;envBeam.style.transform='translate(-50%,-50%) scale(0)';}}
+envBox.addEventListener('touchstart',startPress);envBox.addEventListener('touchend',stopPress);envBox.addEventListener('touchcancel',stopPress);envBox.addEventListener('mousedown',startPress);envBox.addEventListener('mouseup',stopPress);
+
+function openLetter(){const modal=document.getElementById('letterModal'),p=document.getElementById('letterBody');if(!p.dataset.fullText)p.dataset.fullText=p.innerHTML;p.innerHTML='';modal.style.display='flex';const a=document.getElementById('ourSong');if(a.paused)toggleMusic();const hearts=['❤️','💖','✨','🤍','🌸'];for(let i=0;i<25;i++){setTimeout(()=>{const h=document.createElement('div');h.className='floating-heart';h.innerText=hearts[Math.floor(Math.random()*hearts.length)];h.style.left=Math.random()*95+'vw';h.style.animationDuration=(Math.random()*1.5+2)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),3500);},i*90);}p.dataset.fullText.split('<br><br>').forEach((para,idx)=>{setTimeout(()=>{const d=document.createElement('div');d.style.marginBottom='16px';d.style.opacity='0';d.style.transition='opacity .8s ease';d.innerHTML=para;p.appendChild(d);requestAnimationFrame(()=>d.style.opacity='1');},idx*1100);});}
+function closeLetter(){document.getElementById('letterModal').style.display='none';}
+
+const moodData = [
+  { icon: "💭❤️", title: "لما تشتاقيلي", text: "اذا فتحتي هاد الزر معناتى شوقك غلبك… بدي تعرفي اني بهاللحظة بالذات عم فكر فيكي ومشتاقلك كتير، البعد كلو مسالة وقت ورح نكون سوا ❤️✨" },
+  { icon: "🫂🤍", title: "لما تكوني زعلانة او متضايقة", text: "يا رب ما يمر الزعل على قلبك ابدا… ماتخلي لزعل يتعب هالعيون لحلون وتذكري انك اغلى شي عندي بهالدنيا، وانا حدك عطول وحضل سندك لو شو ما صار 🫂🤍" },
+  { icon: "👑✨", title: "لما تحتاجي تتذكري غلاكي عندي", text: "انتي مو بس حبيبتي انتي عمري كلو واحلى شي صار بحياتي وجودك بريحني وبحسسني اني منيح عطول غلاكي بيسوا هالكون لاتنسي هالشي 👑❤️" }
+];
+function openTreasureChest() {
+  const btn = document.getElementById('treasureChestBtn'), icon = document.getElementById('chestIcon');
+  if (navigator.vibrate) navigator.vibrate([50, 30, 80]);
+  icon.innerText = '✨💎✨'; icon.style.transform = 'scale(1.25)';
+  setTimeout(() => { btn.style.display = 'none'; document.getElementById('chestHint').innerText = 'انفتح الكنز! اختاري لرسالة يلي بتشبه احساسك هلق:'; document.getElementById('chestScrolls').style.display = 'flex'; }, 400);
+}
+function openFullMood(i) {
+  document.getElementById('fullMoodIcon').innerText = moodData[i].icon;
+  document.getElementById('fullMoodTitle').innerText = moodData[i].title;
+  document.getElementById('fullMoodText').innerText = moodData[i].text;
+  document.getElementById('fullMoodModal').style.display = 'flex';
+}
+function closeFullMood() { document.getElementById('fullMoodModal').style.display = 'none'; }
+
+
+const hCanvas = document.getElementById('heartDrawCanvas'), hCtx = hCanvas.getContext('2d');
+let isHD = false, strokes = 0, sceneAnimId = null;
+
+function getPos(e) {
+  const r = hCanvas.getBoundingClientRect(), t = e.touches ? e.touches[0] : e;
+  return { x: t.clientX - r.left, y: t.clientY - r.top };
+}
+function startHD(e) {
+  if (e.cancelable) e.preventDefault();
+  isHD = true;
+  const p = getPos(e);
+  hCtx.beginPath(); hCtx.moveTo(p.x, p.y);
+}
+function moveHD(e) {
+  if (!isHD) return;
+  if (e.cancelable) e.preventDefault();
+  const p = getPos(e);
+  hCtx.lineWidth = 5; hCtx.lineCap = 'round';
+  hCtx.strokeStyle = '#ff4d6d'; hCtx.shadowBlur = 12; hCtx.shadowColor = '#ffd700';
+  hCtx.lineTo(p.x, p.y); hCtx.stroke();
+  strokes++;
+}
+function endHD() {
+  if (!isHD) return;
+  isHD = false;
+  if (strokes > 15) {
+    hCanvas.style.borderColor = '#ffd700';
+    hCanvas.style.boxShadow = '0 0 25px rgba(255,215,0,.45)';
+    document.getElementById('drawHint').innerText = 'احلى قلب انرسَم بايدك ❤️✨';
+    if (navigator.vibrate) navigator.vibrate([60, 40, 120]);
+    setTimeout(launchHeartCinema, 450);
+  }
+}
+function clearHeartCanvas() {
+  hCtx.clearRect(0, 0, hCanvas.width, hCanvas.height);
+  strokes = 0;
+  hCanvas.style.borderColor = 'rgba(255,158,181,.45)';
+  hCanvas.style.boxShadow = 'none';
+  document.getElementById('drawHint').innerText = 'مرري اصبعك جوا المربع وارسمي قلب النا:';
+}
+hCanvas.addEventListener('touchstart', startHD); hCanvas.addEventListener('touchmove', moveHD); hCanvas.addEventListener('touchend', endHD);
+hCanvas.addEventListener('mousedown', startHD); hCanvas.addEventListener('mousemove', moveHD); hCanvas.addEventListener('mouseup', endHD);
+
+function launchHeartCinema() {
+  const modal = document.getElementById('heartSceneModal');
+  const sc = document.getElementById('sceneCanvas'), ctx = sc.getContext('2d');
+  sc.width = window.innerWidth; sc.height = window.innerHeight;
+  const W = sc.width, H = sc.height;
+
+  const txtTop = document.getElementById('sceneTextTop');
+  const txtMid = document.getElementById('sceneTextMid');
+  txtTop.style.opacity = '0'; txtMid.style.opacity = '0';
+  modal.style.display = 'flex';
+
+  // نجوم ولمعات متلألئة في السماء
+  const stars = Array.from({ length: 130 }, () => ({
+    x: Math.random() * W, y: Math.random() * H * 0.82,
+    r: Math.random() * 2 + 0.5, a: Math.random(),
+    cross: Math.random() > 0.85
+  }));
+
+  // غيوم كثيفة وناعمة في الأسفل وعلى الجانبين مثل الصورة
+  const clouds = [];
+  // غيوم الأرضية
+  for (let i = 0; i < 28; i++) {
+    clouds.push({ x: (W / 24) * i - 20, y: H * 0.84 + Math.sin(i * 0.8) * 18, r: Math.random() * 65 + 50, color: i % 2 === 0 ? 'rgba(181, 88, 115, 0.45)' : 'rgba(92, 32, 82, 0.5)' });
+    clouds.push({ x: (W / 20) * i, y: H * 0.92 + Math.cos(i) * 15, r: Math.random() * 75 + 60, color: 'rgba(42, 12, 54, 0.85)' });
+  }
+  // غيوم جانبية تصعد على اليمين واليسار
+  for (let j = 0; j < 8; j++) {
+    clouds.push({ x: Math.random() * (W * 0.12), y: H * 0.45 + j * 45, r: Math.random() * 55 + 40, color: 'rgba(130, 50, 95, 0.32)' });
+    clouds.push({ x: W - Math.random() * (W * 0.12), y: H * 0.45 + j * 45, r: Math.random() * 55 + 40, color: 'rgba(130, 50, 95, 0.32)' });
+  }
+
+  const boyX = W * 0.18, girlX = W * 0.82, groundY = H * 0.83;
+  const boyHeart = { x: boyX + 6, y: groundY - 64 };
+  const girlHeart = { x: girlX - 6, y: groundY - 62 };
+
+  const pinkPts = [], bluePts = [];
+  const cx = W / 2, crossY = H * 0.355;
+  // تكبير عرض وارتفاع القلب العلوي ليحتوي الجملة بالكامل براحة
+  const scaleX = Math.min(W * 0.022, 8.8), scaleY = Math.min(H * 0.0085, 6.8);
+
+  // 1. صعود الخيطين بتموج حول الكلام الأوسط ثم التقاطع في نقطة واحدة عند crossY
+  for (let i = 0; i <= 65; i++) {
+    let t = i / 65;
+    let y = boyHeart.y + (crossY - boyHeart.y) * t;
+    let arch = Math.sin(t * Math.PI) * (W * 0.16);
+    pinkPts.push({ x: boyHeart.x + (cx - boyHeart.x) * t - arch, y });
+    bluePts.push({ x: girlHeart.x + (cx - girlHeart.x) * t + arch, y });
+  }
+
+  // 2. رسم نصفي القلب العلوي الكبير
+  const heartCenterY = crossY - (17 * scaleY);
+  for (let i = 0; i <= 75; i++) {
+    let a = Math.PI - (i / 75) * Math.PI;
+    let hx = 16 * Math.pow(Math.sin(a), 3);
+    let hy = -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a));
+    pinkPts.push({ x: cx + hx * scaleX, y: heartCenterY + hy * scaleY });
+    bluePts.push({ x: cx - hx * scaleX, y: heartCenterY + hy * scaleY });
+  }
+
+  let progress = 0, textShown = false, pulse = 0;
+
+  function drawHeartGlow(x, y, c1, c2) {
+    ctx.save();
+    const glowR = 42 + Math.sin(pulse) * 9;
+    const g = ctx.createRadialGradient(x, y, 1, x, y, glowR);
+    g.addColorStop(0, '#ffffff');
+    g.addColorStop(0.22, '#fff0f3');
+    g.addColorStop(0.45, c1);
+    g.addColorStop(0.75, c2);
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.globalCompositeOperation = 'screen';
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(x, y, glowR, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  function drawSilhouette(x, y, isGirl) {
+    ctx.save();
+    ctx.fillStyle = '#070210';
+    ctx.shadowBlur = 20; ctx.shadowColor = isGirl ? '#48cae4' : '#ff4d6d';
+    ctx.beginPath(); ctx.arc(x + (isGirl ? -2 : 2), y - 88, 9.5, 0, Math.PI * 2); ctx.fill();
+    if (isGirl) {
+      ctx.beginPath(); ctx.moveTo(x - 6, y - 78); ctx.lineTo(x + 7, y - 78);
+      ctx.lineTo(x + 22, y); ctx.lineTo(x - 16, y); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(x + 4, y - 86); ctx.quadraticCurveTo(x + 26, y - 70, x + 32, y - 48);
+      ctx.lineTo(x + 12, y - 62); ctx.fill();
+    } else {
+      ctx.beginPath(); ctx.roundRect(x - 10, y - 78, 20, 44, 6); ctx.fill();
+      ctx.fillRect(x - 9, y - 34, 7, 34); ctx.fillRect(x + 2, y - 34, 7, 34);
+    }
+    ctx.restore();
+  }
+
+  function drawNeonRibbon(pts, count, coreColor, glowColor) {
+    if (count < 2) return;
+    ctx.save();
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y);
+    for (let i = 1; i < count; i++) ctx.lineTo(pts[i].x, pts[i].y);
+    ctx.strokeStyle = glowColor; ctx.lineWidth = 10; ctx.globalAlpha = 0.42;
+    ctx.shadowBlur = 28; ctx.shadowColor = glowColor; ctx.stroke();
+
+    ctx.globalAlpha = 1; ctx.strokeStyle = coreColor; ctx.lineWidth = 3;
+    ctx.shadowBlur = 15; ctx.shadowColor = '#ffffff'; ctx.stroke();
+
+    const tip = pts[count - 1];
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath(); ctx.arc(tip.x, tip.y, 4.5, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  function render() {
+    pulse += 0.09;
+    ctx.clearRect(0, 0, W, H);
+
+    // النجوم واللمعات
+    stars.forEach(s => {
+      s.a += (Math.random() - 0.5) * 0.07;
+      const alpha = Math.max(0.25, Math.min(1, s.a));
+      ctx.fillStyle = `rgba(255,255,255,${alpha})`;
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+      if (s.cross) {
+        ctx.strokeStyle = `rgba(180,230,255,${alpha * 0.85})`; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(s.x - 6, s.y); ctx.lineTo(s.x + 6, s.y);
+        ctx.moveTo(s.x, s.y - 6); ctx.lineTo(s.x, s.y + 6); ctx.stroke();
+      }
+    });
+
+    // الغيوم الكثيفة بالأسفل وعلى الجانبين
+    clouds.forEach(cl => {
+      const cg = ctx.createRadialGradient(cl.x, cl.y, 4, cl.x, cl.y, cl.r);
+      cg.addColorStop(0, cl.color);
+      cg.addColorStop(1, 'rgba(15, 5, 28, 0)');
+      ctx.fillStyle = cg;
+      ctx.beginPath(); ctx.arc(cl.x, cl.y, cl.r, 0, Math.PI * 2); ctx.fill();
+    });
+
+    // خط الأفق المضيء وسط الغيوم
+    const hor = ctx.createRadialGradient(cx, groundY + 6, 4, cx, groundY + 6, W * 0.5);
+    hor.addColorStop(0, 'rgba(255, 190, 210, 0.75)'); hor.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = hor; ctx.fillRect(0, groundY - 25, W, 65);
+
+    // الشخصيتين
+    drawSilhouette(boyX, groundY, false);
+    drawSilhouette(girlX, groundY, true);
+
+    // رسم الخيطين المتوهجين
+    const count = Math.min(pinkPts.length, Math.floor(progress));
+    drawNeonRibbon(pinkPts, count, '#ffe5ec', '#ff2a5f');
+    drawNeonRibbon(bluePts, count, '#caf0f8', '#00b4d8');
+
+    // شعاع وتوهج قوي جداً من قلب الشاب وقلب البنت
+    drawHeartGlow(boyHeart.x, boyHeart.y, '#ff4d6d', 'rgba(255, 42, 95, 0.65)');
+    drawHeartGlow(girlHeart.x, girlHeart.y, '#48cae4', 'rgba(0, 180, 216, 0.65)');
+
+    if (progress < pinkPts.length) {
+      progress += 1.05;
+    } else if (!textShown) {
+      textShown = true;
+      if (navigator.vibrate) navigator.vibrate([80, 40, 120]);
+      txtTop.style.opacity = '1'; txtTop.style.transform = 'scale(1)';
+      setTimeout(() => {
+        txtMid.style.opacity = '1'; txtMid.style.transform = 'translateY(0)';
+      }, 650);
+    }
+    sceneAnimId = requestAnimationFrame(render);
+  }
+  render();
+}
+function closeHeartScene() {
+  cancelAnimationFrame(sceneAnimId);
+  document.getElementById('heartSceneModal').style.display = 'none';
+}
+
+
+const mCanvas=document.getElementById('mazeCanvas'),mCtx=mCanvas.getContext('2d'),cell=30;
+const grid=["001000100".split('').map(Number),"001010100".split('').map(Number),"000010001".split('').map(Number),"111011101".split('').map(Number),"000000100".split('').map(Number),"011110110".split('').map(Number),"000010000".split('').map(Number),"111010110".split('').map(Number),"000000002".split('').map(Number)];
+let px=0,py=0,won=false;
+function drawMaze(){mCtx.clearRect(0,0,270,270);for(let r=0;r<9;r++){for(let c=0;c<9;c++){if(grid[r][c]===1){mCtx.fillStyle='#6b1d35';mCtx.fillRect(c*cell+1,r*cell+1,cell-2,cell-2);}if(grid[r][c]===2){mCtx.font='20px Arial';mCtx.fillText('❤️',c*cell+4,r*cell+22);}}}mCtx.font='20px Arial';mCtx.fillText('🤍',px*cell+4,py*cell+22);}
+function movePlayer(dx,dy){if(won)return;const nx=px+dx,ny=py+dy;if(nx<0||ny<0||nx>8||ny>8)return;if(grid[ny][nx]===1){document.getElementById('mazeHint').innerText='في جدار هون، جربي طريق تاني يا روحي ❤️';return;}px=nx;py=ny;drawMaze();if(grid[py][px]===2){won=true;document.getElementById('mazePrize').style.display='block';document.getElementById('mazeHint').innerText='وصلتي لقلبي! ❤️✨';}}
+let tsX=0,tsY=0;mCanvas.addEventListener('touchstart',e=>{tsX=e.touches[0].clientX;tsY=e.touches[0].clientY;});mCanvas.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tsX,dy=e.changedTouches[0].clientY-tsY;if(Math.abs(dx)>Math.abs(dy))movePlayer(dx>15?1:dx<-15?-1:0,0);else movePlayer(0,dy>15?1:dy<-15?-1:0);});drawMaze();
+
+let wasSongPlaying=false;
+function toggleVoiceMsg(){const v=document.getElementById('myVoiceAudio'),song=document.getElementById('ourSong'),bt=document.getElementById('voiceBtnText');if(v.paused){if(!song.paused){wasSongPlaying=true;toggleMusic();}v.play();bt.innerText='عم تتسمعي 🫣... ⏸️';}else{v.pause();bt.innerText='كملي سماع صوتي ▶️';}}
+function onVoiceEnded(){document.getElementById('voiceBtnText').innerText='عيديه 🔄';if(wasSongPlaying){toggleMusic();wasSongPlaying=false;}}
+
+function openTimeFinale(){document.getElementById('timeFinaleModal').style.display='flex';document.getElementById('finaleStep1').style.display='block';document.getElementById('finaleStep2').style.display='none';document.getElementById('finaleFinalNote').style.display='none';document.getElementById('typewriterText').innerText='';}
+function startTypewriterFinale(){document.getElementById('finaleStep1').style.display='none';document.getElementById('finaleStep2').style.display='block';const msg="لو رجع فيني الزمن وعرفت كل شي رح نمرق فيه كل اللحظات الحلوة والصعبة وكل هالمسافات... كنت رح اختارك انتي بكل مرة  ومن دون اي تردد❤️",t=document.getElementById('typewriterText');let idx=0;const ti=setInterval(()=>{t.textContent+=msg.charAt(idx);idx++;if(idx>=msg.length){clearInterval(ti);setTimeout(()=>{document.getElementById('finaleFinalNote').style.display='block';const hs=['❤️','💖','✨','🤍'];for(let i=0;i<25;i++){setTimeout(()=>{const h=document.createElement('div');h.className='floating-heart';h.innerText=hs[Math.floor(Math.random()*hs.length)];h.style.left=Math.random()*95+'vw';h.style.zIndex='2000';document.body.appendChild(h);setTimeout(()=>h.remove(),3500);},i*100);}},600);}},55);}
+function closeTimeFinale(){document.getElementById('timeFinaleModal').style.display='none';document.getElementById('wishInput').scrollIntoView({behavior:'smooth'});}
+
+function toggleMusic(){const a=document.getElementById('ourSong'),d=document.getElementById('musicDisc'),t=document.getElementById('musicText');if(a.paused){a.play().catch(()=>{});d.classList.add('spin');t.innerText='بحبك ❤️';}else{a.pause();d.classList.remove('spin');t.innerText='وقفت الغنية ⏸️';}}
+function sendWish(){
+const w=document.getElementById('wishInput').value.trim();
+if(!w){
+alert('اكتبيلي أمنيتك لهل سنه ❤️');
+return;
+}
+const m="أمنيتي لسنة 2027 ❤️:\n"+w;
+navigator.clipboard.writeText(m).then(()=>{
+alert('تم نسخ رسالتك بنجاح ❤️ افتحي المحادثة والصقيها وابعتيها');
+window.open('https://ig.me/m/faghek.djduj','_blank');
+}).catch(()=>{
+window.open('https://ig.me/m/faghek.djduj','_blank');
+});
+}
+const pGrid = document.getElementById('puzzleGrid');
+let pOrder = Array.from({length: 9}, (_, i) => i);
+do { pOrder.sort(() => Math.random() - 0.5); } while (pOrder.every((v, i) => v === i));
+
+let selectedPiece = null, puzzleSolved = false;
+
+function renderPuzzle() {
+  pGrid.innerHTML = '';
+  pOrder.forEach((pieceIdx, pos) => {
+    const tile = document.createElement('div');
+    const row = Math.floor(pieceIdx / 3), col = pieceIdx % 3;
+    tile.style.backgroundImage = "url('her_moon.jpg')";
+    tile.style.backgroundSize = "300% 300%";
+    tile.style.backgroundPosition = `${col * 50}% ${row * 50}%`;
+    tile.style.borderRadius = "8px";
+    tile.style.cursor = "pointer";
+    tile.style.transition = "transform 0.2s, border 0.2s";
+    tile.style.border = (selectedPiece === pos) ? "2.5px solid #ffd700" : "1px solid rgba(255,255,255,0.15)";
+    if (selectedPiece === pos) tile.style.transform = "scale(0.93)";
+
+    tile.onclick = () => {
+      if (puzzleSolved) return;
+      if (selectedPiece === null) {
+        selectedPiece = pos;
+        renderPuzzle();
+      } else {
+        [pOrder[selectedPiece], pOrder[pos]] = [pOrder[pos], pOrder[selectedPiece]];
+        selectedPiece = null;
+        renderPuzzle();
+        checkPuzzleWin();
+      }
+    };
+    pGrid.appendChild(tile);
+  });
+}
+
+function checkPuzzleWin() {
+  if (pOrder.every((val, idx) => val === idx)) {
+    puzzleSolved = true;
+    document.getElementById('puzzleHint').innerText = 'اكتمل القمر ❤️✨';
+    if (navigator.vibrate) navigator.vibrate([100, 50, 150]);
+
+    const modal = document.getElementById('moonCinemaModal');
+    if (modal) {
+      modal.style.opacity = '1';
+      modal.style.display = 'flex';
+      setTimeout(() => {
+        modal.style.opacity = '0';
+        setTimeout(() => { modal.style.display = 'none'; }, 800);
+      }, 5000);
+    }
+  }
+}
+renderPuzzle();
+
+</script>
+</body>
+</html>
